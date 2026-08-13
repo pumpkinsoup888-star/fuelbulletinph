@@ -121,6 +121,14 @@
     font-size:15px;cursor:pointer;transition:all .15s;
   }
   .ft-btn.active{background:var(--green);color:#062018;border-color:var(--green);font-weight:600;}
+  .veh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:4px;}
+  @media(max-width:520px){.veh-grid{grid-template-columns:repeat(2,1fr);}}
+  .veh-btn{
+    padding:12px 6px;border-radius:12px;border:1px solid var(--line);
+    background:#0d2b30;color:var(--muted);font-family:'IBM Plex Mono',monospace;
+    font-size:13px;cursor:pointer;transition:all .15s;
+  }
+  .veh-btn.active{background:var(--green);color:#062018;border-color:var(--green);font-weight:600;}
   .calc-note{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted2);margin-top:14px;}
   .calc-result{
     margin-top:18px;padding:20px;border-radius:14px;text-align:center;
@@ -214,17 +222,29 @@
   <!-- ============ BUDGET CALCULATOR (Tagalog) ============ -->
   <section class="block" id="calculator">
     <h2>Gaano katagal aabot ang budget mo?</h2>
-    <p style="color:var(--muted);margin-bottom:16px;">Ilagay ang presyo sa station mo, ang budget mo, at ang gastos kada araw. Sasabihin nito kung ilang araw itong aabot, at ilang litro ang makakabili mo.</p>
+    <p style="color:var(--muted);margin-bottom:16px;">Ilagay ang presyo sa station mo, kung ilang kilometro ka kada araw, at ang budget mo. Piliin ang sasakyan mo. Sasabihin nito kung magkano ang gastos mo kada araw at ilang araw aabot ang budget.</p>
 
     <div class="calc">
-      <label class="calc-label" for="c-price" style="margin-top:0;">Presyo kada litro sa station mo (₱)</label>
+      <span class="calc-label" style="margin-top:0;">Anong sasakyan mo?</span>
+      <div class="veh-grid" id="veh-grid">
+        <button type="button" class="veh-btn active" data-kmpl="40">Motor 110cc</button>
+        <button type="button" class="veh-btn" data-kmpl="32">Motor 150cc+</button>
+        <button type="button" class="veh-btn" data-kmpl="25">Tricycle</button>
+        <button type="button" class="veh-btn" data-kmpl="14">Sedan / kotse</button>
+        <button type="button" class="veh-btn" data-kmpl="11">SUV / pickup</button>
+        <button type="button" class="veh-btn" data-kmpl="10">Van</button>
+        <button type="button" class="veh-btn" data-kmpl="7">Jeep</button>
+        <button type="button" class="veh-btn" data-kmpl="5">Truck</button>
+      </div>
+
+      <label class="calc-label" for="c-price">Presyo kada litro sa station mo (₱)</label>
       <input class="calc-input" id="c-price" type="number" inputmode="decimal" placeholder="Halimbawa: 66.70">
+
+      <label class="calc-label" for="c-km">Ilang kilometro kada araw?</label>
+      <input class="calc-input" id="c-km" type="number" inputmode="numeric" placeholder="Halimbawa: 80" value="80">
 
       <label class="calc-label" for="c-budget">Budget mo sa gasolina (₱)</label>
       <input class="calc-input" id="c-budget" type="number" inputmode="numeric" placeholder="Halimbawa: 1500" value="1500">
-
-      <label class="calc-label" for="c-daily">Gastos mo sa gasolina kada araw (₱)</label>
-      <input class="calc-input" id="c-daily" type="number" inputmode="numeric" placeholder="Halimbawa: 300" value="300">
 
       <div class="calc-result" id="c-result">
         <span class="calc-days" id="c-days">—</span>
@@ -379,40 +399,58 @@
            " na diperensya. Kaunti man o malaki, dagdag o bawas ito sa kita mo bawat linggo. Kaya mahalaga ang tamang timing ng pagpapakarga.";
   }
 
-  // ---- budget calculator (driver enters their own station price) ----
+  // ---- budget calculator (km/day + vehicle efficiency -> cost/day, days) ----
   (function setupCalc(){
+    var vehGrid  = document.getElementById('veh-grid');
     var priceEl  = document.getElementById('c-price');
+    var kmEl     = document.getElementById('c-km');
     var budgetEl = document.getElementById('c-budget');
-    var dailyEl  = document.getElementById('c-daily');
     var daysEl   = document.getElementById('c-days');
     var txtEl    = document.getElementById('c-daystxt');
     var litersEl = document.getElementById('c-liters');
 
+    var kmpl = 40; // default: motor 110cc
+
+    Array.prototype.forEach.call(vehGrid.querySelectorAll('.veh-btn'), function(btn){
+      btn.addEventListener('click', function(){
+        kmpl = Number(btn.getAttribute('data-kmpl')) || 40;
+        Array.prototype.forEach.call(vehGrid.querySelectorAll('.veh-btn'), function(b){
+          b.classList.toggle('active', b === btn);
+        });
+        recalc();
+      });
+    });
+
     function recalc(){
       var price  = Number(priceEl.value) || 0;
+      var km     = Number(kmEl.value) || 0;
       var budget = Number(budgetEl.value) || 0;
-      var daily  = Number(dailyEl.value) || 0;
 
-      if(daily <= 0 || budget <= 0){
+      if(price <= 0 || km <= 0 || budget <= 0){
         daysEl.textContent = "—";
-        txtEl.textContent = "ilagay ang budget at gastos kada araw";
+        txtEl.textContent = "kumpletuhin ang presyo, kilometro, at budget";
         litersEl.textContent = "";
         return;
       }
-      var days = Math.floor(budget / daily);
+
+      // liters used per day = km per day / (km per liter)
+      var litersPerDay = km / kmpl;
+      // cost per day = liters per day * price
+      var costPerDay = litersPerDay * price;
+      // how many days the budget lasts
+      var days = Math.floor(budget / costPerDay);
+
       daysEl.textContent = days;
       txtEl.textContent = days === 1 ? "araw itong aabot" : "na araw itong aabot";
 
-      if(price > 0){
-        var liters = (budget / price).toFixed(1);
-        litersEl.textContent = "≈ " + liters + " litro ang makakabili mo sa ₱" + budget.toFixed(0);
-      } else {
-        litersEl.textContent = "Ilagay ang presyo para makita ang litro na makakabili mo.";
-      }
+      litersEl.innerHTML =
+        "Gastos mo kada araw: <strong style='color:var(--green)'>₱" + costPerDay.toFixed(0) + "</strong>" +
+        " &nbsp;·&nbsp; mga " + litersPerDay.toFixed(1) + " litro kada araw";
     }
+
     priceEl.addEventListener('input', recalc);
+    kmEl.addEventListener('input', recalc);
     budgetEl.addEventListener('input', recalc);
-    dailyEl.addEventListener('input', recalc);
     recalc();
   })();
 })();
