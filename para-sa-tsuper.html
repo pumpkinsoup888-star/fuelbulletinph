@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============ SEO ============ -->
+<title>Para sa Tsuper — Magpapakarga ka ba this week? | FuelBulletinPH</title>
+<meta name="description" content="Ang lingguhang verdict sa presyo ng gasolina at diesel, sa simpleng Tagalog para sa mga tsuper, tricycle, jeepney, at delivery riders. Dapat ka bang magpakarga o maghintay? Alamin dito.">
+<link rel="canonical" href="https://fuelbulletinph.com/para-sa-tsuper.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FuelBulletinPH">
+<meta property="og:title" content="Para sa Tsuper — Magpapakarga ka ba this week?">
+<meta property="og:description" content="Ang lingguhang verdict sa presyo ng gasolina at diesel, sa simpleng Tagalog para sa mga motorista. Dapat magpakarga o maghintay?">
+<meta property="og:url" content="https://fuelbulletinph.com/para-sa-tsuper.html">
+<meta property="og:image" content="https://fuelbulletinph.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- ============ STRUCTURED DATA for search + AI answers ============ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Dapat ba akong magpakarga ngayong linggo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende sa announced na price adjustment tuwing Martes. Kung may taas ng presyo, magpakarga na bago mag-Martes. Kung may rollback (baba), maghintay muna. Ang FuelBulletinPH ay nagbibigay ng lingguhang verdict base sa opisyal na datos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bakit iba-iba ang presyo ng gasolina kada linggo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nagbabago ang presyo base sa presyo ng krudo sa mundo, lakas o hina ng piso kontra dolyar, at ang benchmark price ng refined fuel sa Singapore (MOPS). Kada Martes ay ina-adjust ng mga kompanya ang pump price."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+
+  :root{
+    --bg:#0C2B30; --bg2:#123B42; --card:#0A2226;
+    --coral:#E0623A; --red:#E24B4A; --amber:#EF9F27; --green:#1D9E75;
+    --ink:#FFFFFF; --muted:#A9CBC5; --muted2:#7FA8A2; --line:#1D4A50;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    background:linear-gradient(160deg,var(--bg2),var(--bg));
+    color:var(--ink); line-height:1.65; min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .topbar{height:8px;background:var(--coral);}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+
+  /* header */
+  header{padding:26px 0 14px;}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .brand svg{width:44px;height:30px;flex:none;}
+  .brand-name{font-weight:700;font-size:22px;color:var(--ink);}
+  .brand-name span{color:var(--coral);}
+  nav{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px;font-family:'IBM Plex Mono',monospace;}
+  nav a:hover{color:var(--ink);}
+  nav a.active{color:var(--coral);}
+
+  /* hero */
+  .hero{padding:30px 0 10px;}
+  .kicker{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:2px;color:var(--muted2);text-transform:uppercase;}
+  h1{font-size:38px;line-height:1.15;font-weight:700;margin:10px 0 12px;}
+  .hero p.sub{color:var(--muted);font-size:17px;}
+
+  /* verdict box */
+  .verdict{
+    margin:26px 0; border-radius:20px; padding:26px 24px;
+    background:var(--card); border:1px solid var(--line); text-align:center;
+  }
+  .verdict .eff{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;}
+  .verdict .word{font-size:56px;font-weight:700;margin:8px 0 6px;line-height:1;}
+  .verdict .reason{font-size:19px;font-weight:600;color:var(--ink);}
+  .verdict .nums{
+    margin-top:18px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  }
+  .verdict .chip{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;
+    background:#0d2b30;border:1px solid var(--line);border-radius:999px;
+    padding:8px 16px;color:var(--muted);
+  }
+  .v-green{color:var(--green);} .v-red{color:var(--red);} .v-amber{color:var(--amber);}
+
+  /* body sections */
+  section.block{margin:30px 0;}
+  h2{font-size:24px;font-weight:700;margin-bottom:10px;}
+  section.block p{color:#E8F1EF;font-size:17px;margin-bottom:12px;}
+  .lead{font-size:19px;color:var(--ink);border-left:4px solid var(--coral);padding-left:16px;}
+
+  /* calculator */
+  .calc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;}
+  .calc-label{display:block;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);margin:14px 0 6px;letter-spacing:0.5px;}
+  .calc-label:first-child{margin-top:0;}
+  .calc-input{
+    width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+    background:#0d2b30;color:var(--ink);font-size:18px;font-family:'Space Grotesk',sans-serif;
+  }
+  .calc-input:focus{outline:none;border-color:var(--green);}
+  .fuel-toggle{display:flex;gap:8px;margin-bottom:4px;}
+  .ft-btn{
+    flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);
+    background:#0d2b30;color:var(--muted);font-family:'IBM Plex Mono',monospace;
+    font-size:15px;cursor:pointer;transition:all .15s;
+  }
+  .ft-btn.active{background:var(--green);color:#062018;border-color:var(--green);font-weight:600;}
+  .calc-note{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted2);margin-top:14px;}
+  .calc-result{
+    margin-top:18px;padding:20px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#0f3339,#0a2226);border:1px solid var(--green);
+  }
+  .calc-days{display:block;font-size:52px;font-weight:700;color:var(--green);line-height:1;}
+  .calc-daystxt{display:block;font-size:16px;color:var(--muted);margin-top:6px;}
+  .calc-liters{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted2);margin-top:10px;}
+
+  /* FAQ */
+  .faq details{
+    border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:12px;background:var(--card);
+  }
+  .faq summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:17px;list-style:none;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";float:right;color:var(--coral);font-size:22px;line-height:1;}
+  .faq details[open] summary::after{content:"–";}
+  .faq p{color:var(--muted);padding:0 0 14px;font-size:16px;}
+
+  /* cta */
+  .cta{
+    margin:30px 0;border-radius:18px;padding:24px;text-align:center;
+    background:linear-gradient(135deg,#123B42,#0A2226);border:1px solid var(--green);
+  }
+  .cta p{color:var(--muted);margin-bottom:14px;}
+  .cta a{
+    display:inline-block;background:var(--coral);color:#fff;text-decoration:none;
+    font-weight:700;padding:13px 26px;border-radius:999px;font-size:16px;
+  }
+  .strip{display:flex;gap:8px;justify-content:center;margin-bottom:14px;}
+  .strip span{width:34px;height:8px;border-radius:4px;}
+
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 40px;color:var(--muted2);font-size:14px;}
+  footer a{color:var(--muted);text-decoration:none;}
+  .updated{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted2);margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+
+<div class="wrap">
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <a class="brand" href="/">
+      <svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 46 A34 34 0 0 1 30 12" fill="none" stroke="#E24B4A" stroke-width="8" stroke-linecap="round"/>
+        <path d="M30 12 A34 34 0 0 1 64 12" fill="none" stroke="#EF9F27" stroke-width="8" stroke-linecap="round"/>
+        <path d="M64 12 A34 34 0 0 1 84 46" fill="none" stroke="#1D9E75" stroke-width="8" stroke-linecap="round"/>
+        <line x1="45" y1="46" x2="68" y2="24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="68" cy="24" r="6" fill="#E0623A"/>
+        <circle cx="45" cy="46" r="8" fill="#fff"/>
+      </svg>
+      <span class="brand-name">FuelBulletin<span>PH</span></span>
+    </a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/para-sa-tsuper.html" class="active">Para sa Tsuper</a>
+      <a href="#calculator">Calculator</a>
+      <a href="/#about">About</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <p class="kicker">Para sa motorista</p>
+    <h1>Magpapakarga ka ba ngayong linggo?</h1>
+    <p class="sub">Simpleng sagot, walang paligoy-ligoy. Para sa tsuper, tricycle, jeepney, delivery rider, at sa lahat ng umaasa sa laman ng tangke araw-araw.</p>
+  </div>
+
+  <!-- ============ VERDICT (auto-filled from data.json) ============ -->
+  <div class="verdict" id="verdict">
+    <p class="eff" id="v-eff">Kinakarga ang datos…</p>
+    <p class="word" id="v-word">—</p>
+    <p class="reason" id="v-reason">Sandali lang, kinukuha ang verdict ngayong linggo.</p>
+    <div class="nums" id="v-nums"></div>
+  </div>
+
+  <!-- ============ THE BULLETIN in Tagalog ============ -->
+  <section class="block">
+    <p class="lead" id="tl-lead">Ang buod ngayong linggo ay lalabas dito.</p>
+  </section>
+
+  <section class="block">
+    <h2>Ano ang nangyari?</h2>
+    <p id="tl-what">Kinukuha pa ang detalye ng linggong ito.</p>
+  </section>
+
+  <section class="block">
+    <h2>Bakit ito mahalaga sa bulsa mo?</h2>
+    <p id="tl-why">Ipapaliwanag dito kung magkano ang epekto sa isang tangke o sa isang buwan ng pagmamaneho.</p>
+  </section>
+
+  <section class="block">
+    <h2>Ano ang aabangan?</h2>
+    <p id="tl-watch">Ito ang mga bagay na pwedeng magbago sa verdict sa susunod na linggo.</p>
+  </section>
+
+  <!-- ============ BUDGET CALCULATOR (Tagalog) ============ -->
+  <section class="block" id="calculator">
+    <h2>Gaano katagal aabot ang budget mo?</h2>
+    <p style="color:var(--muted);margin-bottom:16px;">Ilagay ang presyo sa station mo, ang budget mo, at ang gastos kada araw. Sasabihin nito kung ilang araw itong aabot, at ilang litro ang makakabili mo.</p>
+
+    <div class="calc">
+      <label class="calc-label" for="c-price" style="margin-top:0;">Presyo kada litro sa station mo (₱)</label>
+      <input class="calc-input" id="c-price" type="number" inputmode="decimal" placeholder="Halimbawa: 66.70">
+
+      <label class="calc-label" for="c-budget">Budget mo sa gasolina (₱)</label>
+      <input class="calc-input" id="c-budget" type="number" inputmode="numeric" placeholder="Halimbawa: 1500" value="1500">
+
+      <label class="calc-label" for="c-daily">Gastos mo sa gasolina kada araw (₱)</label>
+      <input class="calc-input" id="c-daily" type="number" inputmode="numeric" placeholder="Halimbawa: 300" value="300">
+
+      <div class="calc-result" id="c-result">
+        <span class="calc-days" id="c-days">—</span>
+        <span class="calc-daystxt" id="c-daystxt">araw itong aabot</span>
+      </div>
+      <p class="calc-liters" id="c-liters"></p>
+    </div>
+  </section>
+
+
+  <section class="block faq">
+    <h2>Mga madalas itanong</h2>
+
+    <details open>
+      <summary>Dapat ba akong magpakarga ngayong linggo?</summary>
+      <p>Depende sa announced na adjustment tuwing Martes. Kung may taas ng presyo, mabuting magpakarga na bago mag-Martes para makamura. Kung may rollback o baba, maghintay muna kung kaya pa ng tangke. Nasa itaas ng page na ito ang verdict ngayong linggo.</p>
+    </details>
+
+    <details>
+      <summary>Bakit iba-iba ang presyo kada linggo?</summary>
+      <p>Nakadepende ito sa presyo ng krudo sa mundo, sa lakas o hina ng piso kontra dolyar, at sa benchmark price ng gasolina sa Singapore (tinatawag na MOPS). Kada Martes ng umaga ay ina-adjust ng mga kompanya ang presyo base sa mga ito.</p>
+    </details>
+
+    <details>
+      <summary>Bakit ang bilis tumaas pero ang bagal bumaba?</summary>
+      <p>Karaniwang mas mabilis ipasa ng mga kompanya ang pagtaas ng world price kaysa sa pagbaba. Kaya minsan, kahit bumaba na ang krudo sa mundo, dahan-dahan pa ring bumababa ang presyo sa pump. Kaya mahalaga ang timing.</p>
+    </details>
+
+    <details>
+      <summary>Totoo ba ang datos dito?</summary>
+      <p>Opo. Base ang verdict sa opisyal na announced na presyo mula sa DOE at sa mga balita (GMA, Inquirer), pati na ang piso mula sa BSP. Hindi ito hula lang. Kada Lunes ino-update ang bulletin base sa tunay na numero.</p>
+    </details>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <div class="cta">
+    <div class="strip"><span style="background:#E24B4A"></span><span style="background:#EF9F27"></span><span style="background:#1D9E75"></span></div>
+    <p>Gusto mo ng buong breakdown, calculator, at English version?</p>
+    <a href="/">Buksan ang buong bulletin →</a>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <p><strong style="color:var(--muted)">FuelBulletinPH</strong> — Ang lingguhang verdict sa presyo ng gasolina, para sa Pilipinong motorista.</p>
+    <p style="margin-top:8px;"><a href="/">Home</a> · <a href="/#about">About</a> · <a href="/#sources">Pinagkunan ng datos</a></p>
+    <p class="updated" id="foot-updated"></p>
+  </footer>
+
+</div>
+
+<script>
+/* ==========================================================
+   Auto-fill this page from the SAME data.json the site uses.
+   Update data.json every Monday → this page updates itself.
+   ========================================================== */
+(function(){
+  var VERDICT_TL = {
+    fill_up: { word:"MAGPAKARGA", cls:"v-green" },
+    wait:    { word:"MAGHINTAY",  cls:"v-red"   },
+    watch:   { word:"ABANGAN",    cls:"v-amber" }
+  };
+
+  // The reason line reflects the ACTUAL price direction, so it is always true
+  // whether a fill_up call comes from a hike (grab before it rises) or a big
+  // rollback (grab while it is cheap).
+  function reasonLine(rec, avgChg){
+    if(rec === "fill_up"){
+      return avgChg < 0
+        ? "Malaki ang baba ng presyo. Samantalahin mo na habang mura."
+        : "May taas ng presyo paparating. Magpakarga na bago tumaas pa.";
+    }
+    if(rec === "wait"){
+      return "May baba pa ng presyo na paparating. Hintayin mo muna kung kaya pa ng tangke.";
+    }
+    return "Halos walang galaw ang presyo. Bantayan muna bago magdesisyon.";
+  }
+
+  function peso(n){ return "₱" + Number(n).toFixed(2); }
+  function dirWord(chg){ return chg > 0 ? "tumaas ng " : (chg < 0 ? "bumaba ng " : "walang galaw, "); }
+
+  fetch('data.json?v=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var def = d.default_fuel || 'diesel';
+      var f = d.fuels[def];
+      var v = VERDICT_TL[f.recommendation] || VERDICT_TL.watch;
+
+      // headline verdict
+      document.getElementById('v-eff').textContent =
+        "EPEKTIBO " + (d.effective_date || "");
+      var w = document.getElementById('v-word');
+      w.textContent = v.word; w.className = "word " + v.cls;
+
+      // average price change across fuels decides the true-direction reason
+      var chgs = Object.keys(d.fuels).map(function(k){ return Number(d.fuels[k].estimated_change_php); });
+      var avgChg = chgs.reduce(function(a,b){ return a+b; }, 0) / chgs.length;
+      document.getElementById('v-reason').textContent = reasonLine(f.recommendation, avgChg);
+
+      // number chips for both fuels
+      var chips = "";
+      Object.keys(d.fuels).forEach(function(k){
+        var fu = d.fuels[k];
+        var chg = Number(fu.estimated_change_php);
+        chips += '<span class="chip">' + fu.label + ': ' +
+                 (chg === 0 ? "walang galaw" : dirWord(chg) + peso(Math.abs(chg))) +
+                 '</span>';
+      });
+      document.getElementById('v-nums').innerHTML = chips;
+
+      // Tagalog bulletin body — built from the numbers so it needs no extra weekly writing.
+      var b = d.bulletin || {};
+      var diesel = d.fuels.diesel, gas = d.fuels.gasoline;
+
+      document.getElementById('tl-lead').textContent = buildLead(diesel, gas);
+      document.getElementById('tl-what').textContent = buildWhat(diesel, gas, d);
+      document.getElementById('tl-why').textContent = buildWhy(diesel, gas);
+      document.getElementById('tl-watch').textContent =
+        "Aabangan ngayong linggo: kung magbabago ang presyo ng krudo sa mundo at ang lakas ng piso. Ito ang unang senyales kung tataas o bababa pa ang presyo sa susunod na Martes.";
+
+      document.getElementById('foot-updated').textContent =
+        "Huling update: " + (d.last_updated || "");
+    })
+    .catch(function(){
+      document.getElementById('v-reason').textContent =
+        "Hindi makuha ang datos ngayon. Pakisubukang i-refresh, o buksan ang buong bulletin sa home page.";
+      document.getElementById('v-eff').textContent = "";
+    });
+
+  function chgPhrase(fu){
+    var c = Number(fu.estimated_change_php);
+    if(c > 0) return fu.label.toLowerCase() + " ay tumaas ng ₱" + Math.abs(c).toFixed(2);
+    if(c < 0) return fu.label.toLowerCase() + " ay bumaba ng ₱" + Math.abs(c).toFixed(2);
+    return fu.label.toLowerCase() + " ay halos walang galaw";
+  }
+
+  function buildLead(diesel, gas){
+    return "Ngayong linggo, " + chgPhrase(diesel) + " kada litro, at " +
+           chgPhrase(gas) + " naman ang gasolina. Eto ang ibig sabihin sa'yo bilang motorista, at kung ano ang pinakamatalinong gawin bago mag-Martes.";
+  }
+
+  function buildWhat(diesel, gas, d){
+    var eff = d.effective_date || "sa Martes";
+    return "Base sa opisyal na anunsyo, " + chgPhrase(diesel) + " at " + chgPhrase(gas) +
+           " kada litro, epektibo simula " + eff + ". Ang dahilan ay karaniwang galaw ng presyo ng krudo sa mundo at ang halaga ng piso kontra dolyar. Kada Martes ng umaga ina-adjust ito ng mga kompanya tulad ng Petron, Shell, at Seaoil.";
+  }
+
+  function buildWhy(diesel, gas){
+    var dc = Math.abs(Number(diesel.estimated_change_php));
+    var perTank = (dc * 40).toFixed(0); // rough 40L tank illustration
+    return "Para sa isang tsuper o delivery rider na araw-araw sa daan, hindi ito basta numero. Sa isang tangke na mga 40 litro, ang ₱" +
+           dc.toFixed(2) + " kada litro ay umaabot ng mga ₱" + perTank +
+           " na diperensya. Kaunti man o malaki, dagdag o bawas ito sa kita mo bawat linggo. Kaya mahalaga ang tamang timing ng pagpapakarga.";
+  }
+
+  // ---- budget calculator (driver enters their own station price) ----
+  (function setupCalc(){
+    var priceEl  = document.getElementById('c-price');
+    var budgetEl = document.getElementById('c-budget');
+    var dailyEl  = document.getElementById('c-daily');
+    var daysEl   = document.getElementById('c-days');
+    var txtEl    = document.getElementById('c-daystxt');
+    var litersEl = document.getElementById('c-liters');
+
+    function recalc(){
+      var price  = Number(priceEl.value) || 0;
+      var budget = Number(budgetEl.value) || 0;
+      var daily  = Number(dailyEl.value) || 0;
+
+      if(daily <= 0 || budget <= 0){
+        daysEl.textContent = "—";
+        txtEl.textContent = "ilagay ang budget at gastos kada araw";
+        litersEl.textContent = "";
+        return;
+      }
+      var days = Math.floor(budget / daily);
+      daysEl.textContent = days;
+      txtEl.textContent = days === 1 ? "araw itong aabot" : "na araw itong aabot";
+
+      if(price > 0){
+        var liters = (budget / price).toFixed(1);
+        litersEl.textContent = "≈ " + liters + " litro ang makakabili mo sa ₱" + budget.toFixed(0);
+      } else {
+        litersEl.textContent = "Ilagay ang presyo para makita ang litro na makakabili mo.";
+      }
+    }
+    priceEl.addEventListener('input', recalc);
+    budgetEl.addEventListener('input', recalc);
+    dailyEl.addEventListener('input', recalc);
+    recalc();
+  })();
+})();
+</script>
+</body>
+</html>

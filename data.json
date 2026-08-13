@@ -1,0 +1,68 @@
+{
+  "_weekly_checklist": [
+    "1. MONDAY, ~5PM: Check the announced Tuesday price change for BOTH diesel and gasoline.",
+    "   Fastest source: search 'oil price increase this week' or 'oil price rollback' on GMA / Inquirer / ABS-CBN.",
+    "   Official record (lags): DOE Oil Monitor -> https://doe.gov.ph/articles/group/liquid-fuels?category=Oil+Monitor&display_type=Card (open the newest PDF).",
+    "2. Under 'fuels', update BOTH 'diesel' and 'gasoline': recommendation, confidence, estimated_change_php, signals, current_pump_php.",
+    "3. Update the shared 'bulletin' column and 'market' numbers and the dates.",
+    "4. Save, re-upload (or edit on GitHub). The site updates automatically.",
+    "5. TUESDAY AM: quick check the changes took effect as announced. Correct if needed."
+  ],
+
+  "_instructions": "Edit once a week. Each fuel type has its own block under 'fuels'. Shared info (dates, bulletin, market) sits at the top level. Keep the format exactly the same, JSON breaks if a comma or quote is missing.",
+
+  "last_updated": "2026-08-10",
+  "effective_date": "2026-08-11",
+
+  "default_fuel": "diesel",
+  "_default_fuel_note": "Which fuel shows first when someone opens the site. 'diesel' or 'gasoline'.",
+
+  "fuels": {
+    "diesel": {
+      "label": "Diesel",
+      "recommendation": "wait",
+      "confidence": 90,
+      "estimated_change_php": -4.30,
+      "current_pump_php": 86.90,
+      "signals": [
+        { "label": "Big diesel rollback announced: -P4.30/L effective Tuesday", "direction": "down" },
+        { "label": "Global crude softened on US-Iran diplomacy hopes", "direction": "down" },
+        { "label": "Peso firmed to around P60.97 per dollar", "direction": "down" }
+      ]
+    },
+    "gasoline": {
+      "label": "Gasoline",
+      "recommendation": "wait",
+      "confidence": 90,
+      "estimated_change_php": -4.70,
+      "current_pump_php": 89.30,
+      "signals": [
+        { "label": "Big gasoline rollback announced: -P4.70/L effective Tuesday", "direction": "down" },
+        { "label": "Global crude softened on US-Iran diplomacy hopes", "direction": "down" },
+        { "label": "Peso firmed to around P60.97 per dollar", "direction": "down" }
+      ]
+    }
+  },
+  "_recommendation_options": "Each fuel's recommendation must be one of: fill_up | wait | watch",
+  "_confidence_note": "0 to 100. A transparency score based on how many signals agree, NOT a statistical prediction.",
+  "_change_note": "estimated_change_php: expected peso-per-liter change. Positive = going UP, negative = going DOWN.",
+  "_signals_note": "Each signal direction is 'up' (points to increase), 'down' (points to decrease), or 'flat'.",
+  "_pump_note": "current_pump_php: rough current retail price per liter, pre-fills the trip calculator.",
+
+  "bulletin": {
+    "summary": "A big one this week: diesel rolls back P4.30 and gasoline P4.70 per liter this Tuesday. If your tank can wait, hold off, this is real money back in your pocket.",
+    "headline": "The biggest break in weeks, hold off if you can",
+    "dateline": "Week of August 11, 2026",
+    "lead": "This is the rollback drivers have been waiting for. Diesel drops P4.30 and gasoline P4.70 per liter at Tuesday's adjustment, far bigger than last week's few-centavo trims. If your tank is not near empty, wait until Tuesday. On a full tank that is close to P200 saved, not loose change.",
+    "what_happened": "Oil companies, following the Department of Energy's prescribed adjustments, are cutting gasoline by P4.70, diesel by P4.30, and kerosene by P4.88 per liter effective Tuesday, August 11. Two forces pulled in your favor at once. First, global crude eased as renewed hopes for a US-Iran diplomatic breakthrough took some of the war premium out of oil prices, refined diesel and gasoline in the Singapore market, the benchmark the Philippines follows, fell sharply alongside it. Second, the peso strengthened to around P60.97 against the dollar, down from P61.33 a week earlier. Because every liter of fuel is imported and paid for in dollars, a stronger peso quietly lowers the cost of each liter before world prices even move. This week both worked together, which is why the rollback is so much larger than the P0.60 to P0.73 cuts of last week.",
+    "why_it_matters": "For once the size of the number actually changes your week. A P4.30 diesel rollback on a full 45-liter tank is roughly P194 saved just by timing your fill-up one day later. For a school-service or delivery driver watching every peso, that is a real difference, a meal, a load of laundry, part of a utility bill. It also shows how much of your pump price rides on two things you can watch: the world crude price and the peso. When both move your way, as they did this week, the relief is big. When they move against you, the hikes are just as sharp.",
+    "watch_next": "Whether this holds. The rollback rests on optimism that the US-Iran standoff is cooling, but Iran has so far refused to reopen the Strait of Hormuz, the narrow waterway that carries a large share of the world's oil. If talks stall or a shipping incident flares up, the war premium can snap back into prices within a week, and the next announcement could just as easily be a hike. For now, though, this is the biggest bit of good news at the pump in a while. Enjoy it, and if you can, fill up Tuesday, not today."
+  },
+  "_bulletin_note": "The weekly written column, shared across both fuels. Keep each part plain and honest. Leave any field empty ('') to hide it.",
+
+  "market": {
+    "dubai_crude_usd": 78.00,
+    "usd_php": 60.97,
+    "doe_note": "DOE prescribed adjustment confirmed Monday, effective Tuesday, August 11."
+  }
+}
