@@ -121,6 +121,21 @@
     font-size:15px;cursor:pointer;transition:all .15s;
   }
   .ft-btn.active{background:var(--green);color:#062018;border-color:var(--green);font-weight:600;}
+  .puv-toggle{margin-top:18px;}
+  .puv-btn{
+    width:100%;text-align:left;padding:16px 18px;border-radius:12px;
+    border:1.5px solid var(--line);background:#0d2b30;color:var(--muted);
+    font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;cursor:pointer;
+    display:flex;align-items:center;gap:12px;transition:all .15s;
+  }
+  .puv-btn .puv-check{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:7px;border:2px solid var(--muted2);
+    color:transparent;font-size:16px;flex:none;transition:all .15s;
+  }
+  .puv-btn[aria-pressed="true"]{border-color:var(--green);color:#fff;background:#0f3339;}
+  .puv-btn[aria-pressed="true"] .puv-check{background:var(--green);border-color:var(--green);color:#062018;}
+  .puv-note{font-size:12px;color:var(--muted2);margin-top:8px;line-height:1.5;padding:0 4px;}
   .veh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:4px;}
   @media(max-width:520px){.veh-grid{grid-template-columns:repeat(2,1fr);}}
   .veh-btn{
@@ -247,6 +262,14 @@
       <label class="calc-label" for="c-budget">Budget mo sa gasolina (₱)</label>
       <input class="calc-input" id="c-budget" type="number" inputmode="numeric" placeholder="Halimbawa: 1500" value="1500">
 
+      <div class="puv-toggle" id="puv-toggle">
+        <button type="button" class="puv-btn" id="puv-btn" aria-pressed="false">
+          <span class="puv-check">✓</span>
+          Jeepney o UV Express ako na may ₱12/litro discount
+        </button>
+        <p class="puv-note" id="puv-note">Para sa diesel lang, hanggang 150 litro kada linggo. Kailangan naka-whitelist sa LTFRB at sa participating station lang.</p>
+      </div>
+
       <div class="calc-result" id="c-result">
         <span class="calc-days" id="c-days">—</span>
         <span class="calc-daystxt" id="c-daystxt">araw itong aabot</span>
@@ -276,8 +299,13 @@
     </details>
 
     <details>
+      <summary>Ano ang ₱12 na diesel discount para sa PUV?</summary>
+      <p>Ito ay tulong ng gobyerno para sa mga jeepney at UV Express driver: ₱12 na bawas kada litro ng diesel, hanggang 150 litro kada linggo (mga ₱1,800 na tipid). Pero kailangan naka-whitelist ka sa LTFRB, at sa mga participating station lang ito. Hindi lahat ng station may ganito, at hindi kasama ang tricycle o pribadong sasakyan. Kung ikaw ay qualified, i-check ang box sa calculator sa itaas para makita ang tamang gastos mo.</p>
+    </details>
+
+    <details>
       <summary>Totoo ba ang datos dito?</summary>
-      <p>Opo. Base ang verdict sa opisyal na announced na presyo mula sa DOE at sa mga balita (GMA, Inquirer), pati na ang piso mula sa BSP. Hindi ito hula lang. Kada Lunes ino-update ang bulletin base sa tunay na numero.</p>
+      <p>Opo. Base ang verdict sa opisyal na announced na presyo mula sa DOE at sa mga balita (ABS-CBN, GMA, Inquirer), pati na ang piso mula sa BSP. Hindi ito hula lang. Kada Lunes ino-update ang bulletin base sa tunay na numero.</p>
     </details>
   </section>
 
@@ -413,6 +441,17 @@
 
     var kmpl = 40; // default: motor 110cc
 
+    var PUV_DISCOUNT = 12;      // P12 per liter
+    var PUV_WEEKLY_CAP = 150;   // max 150 liters/week gets the discount
+    var puvOn = false;
+    var puvBtn = document.getElementById('puv-btn');
+
+    puvBtn.addEventListener('click', function(){
+      puvOn = !puvOn;
+      puvBtn.setAttribute('aria-pressed', puvOn ? 'true' : 'false');
+      recalc();
+    });
+
     Array.prototype.forEach.call(vehGrid.querySelectorAll('.veh-btn'), function(btn){
       btn.addEventListener('click', function(){
         kmpl = Number(btn.getAttribute('data-kmpl')) || 40;
@@ -435,18 +474,30 @@
         return;
       }
 
-      // liters used per day = km per day / (km per liter)
       var litersPerDay = km / kmpl;
-      // cost per day = liters per day * price
-      var costPerDay = litersPerDay * price;
-      // how many days the budget lasts
+
+      // Effective price per liter. If PUV discount is on, apply P12 off,
+      // but only up to 150 liters/week. Beyond the weekly cap, full price applies.
+      var costPerDay;
+      var discountNote = "";
+      if(puvOn){
+        var litersPerWeek = litersPerDay * 6; // assume ~6 working days
+        var discountedLiters = Math.min(litersPerWeek, PUV_WEEKLY_CAP);
+        var fullPriceLiters = Math.max(0, litersPerWeek - PUV_WEEKLY_CAP);
+        var weeklyCost = (discountedLiters * (price - PUV_DISCOUNT)) + (fullPriceLiters * price);
+        costPerDay = weeklyCost / 6;
+        discountNote = " (may ₱12 discount)";
+      } else {
+        costPerDay = litersPerDay * price;
+      }
+
       var days = Math.floor(budget / costPerDay);
 
       daysEl.textContent = days;
       txtEl.textContent = days === 1 ? "araw itong aabot" : "na araw itong aabot";
 
       litersEl.innerHTML =
-        "Gastos mo kada araw: <strong style='color:var(--green)'>₱" + costPerDay.toFixed(0) + "</strong>" +
+        "Gastos mo kada araw: <strong style='color:var(--green)'>₱" + costPerDay.toFixed(0) + "</strong>" + discountNote +
         " &nbsp;·&nbsp; mga " + litersPerDay.toFixed(1) + " litro kada araw";
     }
 
