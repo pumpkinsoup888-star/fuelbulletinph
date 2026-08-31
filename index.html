@@ -237,6 +237,12 @@
   .verdict-watch{background:rgba(239,159,39,.14);color:#B9781A}
   .verdict-watch .dot{background:var(--amber)}
   .verdict-head{font-size:clamp(30px,4.6vw,42px);font-weight:700;letter-spacing:-1.2px;line-height:1.05;margin-bottom:10px;color:var(--ink)}
+  /* big answer band */
+  .answer-band{padding:6px 4px 20px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+  .ab-word{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(52px,11vw,88px);line-height:1;letter-spacing:-2px;color:var(--ink)}
+  .ab-word.up{color:var(--teal)} .ab-word.down{color:var(--red)} .ab-word.flat{color:var(--amber)}
+  .ab-why{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(18px,3vw,26px);color:var(--muted);margin-top:12px;line-height:1.35}
+  .ab-why b{color:var(--ink)}
   .verdict-sub{font-size:15.5px;color:var(--navy-soft);max-width:40ch;line-height:1.5}
   .save-line{
     margin-top:20px;padding-top:18px;border-top:1px solid var(--line);
@@ -476,6 +482,10 @@
     </div>
 
     <div class="card">
+      <div class="answer-band" id="answerBand">
+        <div class="ab-word" id="abWord">—</div>
+        <div class="ab-why" id="abWhy"></div>
+      </div>
       <div class="decision">
         <div class="gauge-wrap">
           <svg width="160" height="128" viewBox="0 0 220 150" aria-hidden="true">
@@ -759,9 +769,9 @@
 
 <script>
 const VERDICTS = {
-  fill_up:{tag:"Fill up today",head:"Fill up today.",sub:"Signals point to a price increase at the next adjustment. Topping up now likely saves you a bit.",angle:52,tagClass:"verdict-fill_up"},
-  wait:{tag:"Wait",head:"Hold off if you can.",sub:"Signals point to a price rollback coming. If your tank can wait, you'll likely pay less soon.",angle:-52,tagClass:"verdict-wait"},
-  watch:{tag:"Too close to call",head:"Watch and wait a day.",sub:"Signals are mixed this week. No strong edge either way — check back before the next adjustment.",angle:0,tagClass:"verdict-watch"}
+  fill_up:{tag:"Fill up today",head:"Fill up today.",sub:"Prices go UP at the next adjustment. Top up now, before it rises.",angle:52,tagClass:"verdict-fill_up"},
+  wait:{tag:"Wait",head:"Don't fill up today.",sub:"Prices DROP at the next adjustment. Wait if your tank can, and pay less.",angle:-52,tagClass:"verdict-wait"},
+  watch:{tag:"Too close to call",head:"No rush either way.",sub:"Barely any change this week. Fill up whenever is convenient.",angle:0,tagClass:"verdict-watch"}
 };
 const ARROWS={up:{cls:"up",sym:"▲"},down:{cls:"down",sym:"▼"},flat:{cls:"flat",sym:"—"}};
 const peso=n=>"₱"+Math.abs(n).toLocaleString("en-PH",{maximumFractionDigits:0});
@@ -918,6 +928,29 @@ function selectFuel(key){
   tag.className="verdict-tag "+v.tagClass;
   document.getElementById("verdictTagText").textContent=v.tag;
   document.getElementById("verdictHead").textContent=v.head;
+
+  // ---- big answer band (immediate impact: what to do + why + number) ----
+  const abWord=document.getElementById("abWord");
+  const abWhy=document.getElementById("abWhy");
+  const abChg=Number(f.estimated_change_php)||0;
+  const abChgStr="₱"+Math.abs(abChg).toFixed(2);
+  const abEst=Math.round(Math.abs(abChg)*45);
+  let effDay2="Tuesday", effDate2="";
+  try{effDay2=new Date(STATE.data.effective_date+"T00:00:00").toLocaleDateString("en-PH",{weekday:"long"});}catch(e){}
+  try{effDate2=fmtDate(STATE.data.effective_date);}catch(e){}
+  if(f.recommendation==="fill_up"){
+    abWord.textContent="Fill up.";
+    abWord.className="ab-word up";
+    abWhy.innerHTML=(f.label||"Fuel")+" rises <b>"+abChgStr+"/L</b> this "+effDay2+". Fill before then, save about <b>"+peso(abEst)+"</b> on a full tank.";
+  }else if(f.recommendation==="wait"){
+    abWord.textContent="Wait.";
+    abWord.className="ab-word down";
+    abWhy.innerHTML=(f.label||"Fuel")+" drops <b>"+abChgStr+"/L</b> this "+effDay2+". Wait a day, save about <b>"+peso(abEst)+"</b> on a full tank.";
+  }else{
+    abWord.textContent="No rush.";
+    abWord.className="ab-word flat";
+    abWhy.innerHTML=(f.label||"Fuel")+" barely moves this "+effDay2+" (<b>"+abChgStr+"/L</b>). Fill up whenever suits you.";
+  }
 
   // time-specific subtext, so mid-week visitors know exactly what to do and when
   let effDay="Tuesday";
