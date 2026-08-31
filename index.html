@@ -241,8 +241,8 @@
   .answer-band{padding:6px 4px 20px;margin-bottom:18px;border-bottom:1px solid var(--line)}
   .ab-word{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(52px,11vw,88px);line-height:1;letter-spacing:-2px;color:var(--ink)}
   .ab-word.up{color:var(--teal)} .ab-word.down{color:var(--red)} .ab-word.flat{color:var(--amber)}
-  .ab-why{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(18px,3vw,26px);color:var(--muted);margin-top:12px;line-height:1.35}
-  .ab-why b{color:var(--ink)}
+  .ab-why{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(18px,3vw,26px);color:var(--ink);margin-top:14px;line-height:1.4;opacity:.9}
+  .ab-why b{color:var(--ink);opacity:1;font-weight:700}
   .verdict-sub{font-size:15.5px;color:var(--navy-soft);max-width:40ch;line-height:1.5}
   .save-line{
     margin-top:20px;padding-top:18px;border-top:1px solid var(--line);
@@ -941,11 +941,11 @@ function selectFuel(key){
   if(f.recommendation==="fill_up"){
     abWord.textContent="Fill up.";
     abWord.className="ab-word up";
-    abWhy.innerHTML=(f.label||"Fuel")+" rises <b>"+abChgStr+"/L</b> this "+effDay2+". Fill before then, save about <b>"+peso(abEst)+"</b> on a full tank.";
+    abWhy.innerHTML=(f.label||"Fuel")+" rises <b style='color:var(--red)'>"+abChgStr+"/L</b> this "+effDay2+". Fill before then, save about <b>"+peso(abEst)+"</b> on a full tank.";
   }else if(f.recommendation==="wait"){
     abWord.textContent="Wait.";
     abWord.className="ab-word down";
-    abWhy.innerHTML=(f.label||"Fuel")+" drops <b>"+abChgStr+"/L</b> this "+effDay2+". Wait a day, save about <b>"+peso(abEst)+"</b> on a full tank.";
+    abWhy.innerHTML=(f.label||"Fuel")+" drops <b style='color:var(--teal)'>"+abChgStr+"/L</b> this "+effDay2+". Wait a day, save about <b>"+peso(abEst)+"</b> on a full tank.";
   }else{
     abWord.textContent="No rush.";
     abWord.className="ab-word flat";
