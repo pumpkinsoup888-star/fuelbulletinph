@@ -9,50 +9,50 @@
     "5. TUESDAY AM: quick check the changes took effect as announced. Correct if needed."
   ],
   "_instructions": "Edit once a week. Each fuel type has its own block under 'fuels'. Shared info (dates, bulletin, market) sits at the top level. Keep the format exactly the same, JSON breaks if a comma or quote is missing.",
-  "last_updated": "2026-08-24",
-  "effective_date": "2026-08-25",
+  "last_updated": "2026-08-31",
+  "effective_date": "2026-09-01",
   "default_fuel": "diesel",
   "_default_fuel_note": "Which fuel shows first when someone opens the site. 'diesel' or 'gasoline'.",
   "fuels": {
     "diesel": {
       "label": "Diesel",
-      "recommendation": "fill_up",
+      "recommendation": "wait",
       "confidence": 85,
-      "estimated_change_php": 2.31,
-      "current_pump_php": 93.05,
+      "estimated_change_php": -3.83,
+      "current_pump_php": 89.22,
       "signals": [
         {
-          "label": "Diesel hike announced: +P2.31/L effective Tuesday",
-          "direction": "up"
+          "label": "Big diesel rollback announced: -P3.83/L effective Tuesday",
+          "direction": "down"
         },
         {
-          "label": "Second straight week of increases",
-          "direction": "up"
+          "label": "Easing Middle East tension after weaker-than-expected US sanctions",
+          "direction": "down"
         },
         {
-          "label": "Peso weakened further to around P61.87 per dollar",
-          "direction": "up"
+          "label": "Peso firmed slightly to around P61.76 per dollar",
+          "direction": "down"
         }
       ]
     },
     "gasoline": {
       "label": "Gasoline",
-      "recommendation": "fill_up",
-      "confidence": 80,
-      "estimated_change_php": 1.08,
-      "current_pump_php": 92.87,
+      "recommendation": "watch",
+      "confidence": 60,
+      "estimated_change_php": -0.32,
+      "current_pump_php": 92.55,
       "signals": [
         {
-          "label": "Gasoline hike announced: +P1.08/L effective Tuesday",
+          "label": "Small gasoline rollback announced: -P0.32/L effective Tuesday",
+          "direction": "down"
+        },
+        {
+          "label": "Tight regional supply capped the gasoline drop",
           "direction": "up"
         },
         {
-          "label": "Peso weakened to around P61.87 per dollar",
-          "direction": "up"
-        },
-        {
-          "label": "Middle East supply worries keep crude firm",
-          "direction": "up"
+          "label": "Peso firmed slightly to around P61.76 per dollar",
+          "direction": "down"
         }
       ]
     }
@@ -63,18 +63,18 @@
   "_signals_note": "Each signal direction is 'up' (points to increase), 'down' (points to decrease), or 'flat'.",
   "_pump_note": "current_pump_php: rough current retail price per liter, pre-fills the trip calculator.",
   "bulletin": {
-    "summary": "Second straight week of increases: diesel rises P2.31 and gasoline P1.08 this Tuesday. Smaller than last week, but the squeeze is stacking up. If your tank is low, fill up before Tuesday.",
-    "headline": "A second hike in a row, smaller this time, but still climbing",
-    "dateline": "Week of August 25, 2026",
-    "lead": "The relief drivers had earlier this month feels further away every Tuesday. This is the second week in a row that fuel prices go up: the diesel price rises P2.31 a liter and gasoline P1.08 at Tuesday's adjustment, with kerosene up P0.95. It is smaller than last week's sharp increase, one small mercy, but coming right on top of it, the cost keeps stacking. If your tank is not full, fill up before Tuesday and keep the difference in your pocket.",
-    "what_happened": "Following the Department of Energy's prescribed adjustments, oil companies are raising the diesel price by P2.31, gasoline by P1.08, and kerosene by P0.95 per liter effective 6 a.m. Tuesday, August 25. Unioil, Seaoil, Petro Gazz, Shell, and Jetti Petroleum have all announced they will implement the change. This is the second consecutive weekly fuel price increase, and the cause has not shifted from last week: hopes for a US-Iran peace deal remain stalled and the Strait of Hormuz stays contested, so the war premium is still baked into crude and into refined diesel and gasoline in the Singapore market, the benchmark the Philippines follows. The one difference this week is size, the increase is smaller because global prices climbed less sharply than the week before. The peso continues to play its quiet part: it weakened again to around P61.87 to the dollar, softer than last week's P61.41. Because fuel is imported and paid for in dollars, a weaker peso keeps upward pressure on the gasoline and diesel price here even when world markets steady. Qualified jeepney and UV Express drivers still receive the government's P12-per-liter diesel discount, capped at 150 liters a week, which cushions this hike for those who can access it at participating stations.",
-    "why_it_matters": "Two increases back to back is where the strain starts to show for anyone who drives for a living. On its own, this week's P2.31 diesel increase on a full 45-liter tank is about P104 extra if you wait until Tuesday, smaller than last week, but stacked on last week's P3.84, a diesel driver is now paying well over P250 more per tank than two weeks ago. For a jeepney or delivery driver covering long daily distances, those weekly increases compound into serious money over a month, which is exactly why using the P12 diesel discount matters more with every hike. Filling up today instead of tomorrow still keeps this week's difference with you. The pattern is the real story: the fuel price today Philippines drivers face is drifting back up, week by week.",
-    "watch_next": "Whether the climb continues or finally levels off. Both increases rest on the same unresolved Middle East risk and a soft peso, and until either the US-Iran talks show real progress or the peso strengthens, the pressure stays upward. Next Tuesday could bring a third increase, or a pause if global prices ease. Watch the peso and any Strait of Hormuz headlines, they are the earliest signals of which way the following week will break."
+    "summary": "A modest break this week: diesel drops P3.83 but gasoline barely moves, down just P0.32, this Tuesday. If you drive diesel, waiting until Tuesday is worth it. For gasoline, the drop is too small to matter much.",
+    "headline": "Diesel eases, gasoline barely moves, a small break after two hikes",
+    "dateline": "Week of September 1, 2026",
+    "lead": "After two straight weeks of increases, prices finally tick down, but only really for diesel. The diesel price drops P3.83 a liter this Tuesday, while gasoline eases just P0.32. If you run on diesel and your tank can wait, hold off until Tuesday, the savings are real. If you run on gasoline, the drop is small enough that it barely changes anything either way.",
+    "what_happened": "Oil companies announced rollbacks effective 6 a.m. Tuesday, September 1. Seaoil is cutting diesel by P3.83, gasoline by P0.32, and kerosene by P3.84 per liter; Shell posted similar figures (diesel and kerosene down P3.80, gasoline down P0.30). The relief comes from cooling market anxiety: threatened US sanctions on Iran turned out weaker than expected, easing fears of supply disruption, and there is renewed talk of mediation to reopen the Strait of Hormuz. That pulled global crude and refined diesel in the Singapore market, the benchmark the Philippines follows, lower. Gasoline barely moved because tight regional supply kept it propped up even as diesel fell. The peso also firmed a little, to around P61.76 from P61.87 a week earlier, which helps at the margin since fuel is imported and paid for in dollars. Worth remembering: even with this cut, diesel is still up sharply for the year after the two prior weeks of hikes.",
+    "why_it_matters": "For a diesel driver, this one is worth timing. The P3.83 rollback on a full 45-liter tank is roughly P172 saved by simply waiting until Tuesday to fill up, real money for a jeepney, delivery, or school-service driver. For gasoline drivers, honestly, do not overthink it: a P0.32 cut is about P14 on a 45-liter tank, so fill up whenever is convenient. This week is a good reminder that the two fuels do not always move together, and that timing matters most when the change is big. It is a small break, not a turnaround, diesel is still far above where it sat earlier in the year.",
+    "watch_next": "Whether this is the start of a downward stretch or a one-week dip. The rollback rests on easing Middle East fears, but the market remains tight and vulnerable: gasoline is already being held up by limited regional supply. If sanctions talk flares again or the Strait of Hormuz situation worsens, prices could turn back up quickly. For now, take the diesel relief, and keep an eye on the peso and any Middle East headlines heading into next week."
   },
   "_bulletin_note": "The weekly written column, shared across both fuels. Keep each part plain and honest. Leave any field empty ('') to hide it.",
   "market": {
-    "dubai_crude_usd": 78.0,
-    "usd_php": 61.87,
-    "doe_note": "DOE prescribed adjustment confirmed Monday, effective Tuesday, August 25. Diesel +P2.31, gasoline +P1.08, kerosene +P0.95. Implemented by Unioil, Seaoil, Petro Gazz, Shell, and Jetti Petroleum at 6 a.m."
+    "dubai_crude_usd": 76.0,
+    "usd_php": 61.76,
+    "doe_note": "Oil company advisories confirmed Monday, effective Tuesday, September 1. Seaoil: diesel -P3.83, gasoline -P0.32, kerosene -P3.84 (Shell -P3.80/-P0.30/-P3.80). DOE official figures pending as of writing."
   }
 }
