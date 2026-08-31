@@ -506,9 +506,6 @@
 
         <div class="verdict-side">
           <div class="verdict-tag" id="verdictTag"><span class="dot"></span><span id="verdictTagText">—</span></div>
-          <div class="verdict-head" id="verdictHead">Reading the market…</div>
-          <div class="verdict-sub" id="verdictSub"></div>
-          <div class="save-line" id="saveLine"></div>
           <a href="#calculators" class="verdict-cta">Calculate what this costs YOU →</a>
         </div>
       </div>
@@ -927,7 +924,7 @@ function selectFuel(key){
   const tag=document.getElementById("verdictTag");
   tag.className="verdict-tag "+v.tagClass;
   document.getElementById("verdictTagText").textContent=v.tag;
-  document.getElementById("verdictHead").textContent=v.head;
+  { const _vh=document.getElementById("verdictHead"); if(_vh) _vh.textContent=v.head; }
 
   // ---- big answer band (immediate impact: what to do + why + number) ----
   const abWord=document.getElementById("abWord");
@@ -964,18 +961,20 @@ function selectFuel(key){
   }else{
     sub="Little change expected this "+effDay+" ("+effDate+"). No strong edge either way, fill up whenever suits you.";
   }
-  document.getElementById("verdictSub").textContent=sub;
+  { const _vs=document.getElementById("verdictSub"); if(_vs) _vs.textContent=sub; }
 
   const saveEl=document.getElementById("saveLine");
-  if(f.recommendation==="fill_up" && f.estimated_change_php>0){
-    const est=Math.round(Math.abs(f.estimated_change_php)*45);
-    saveEl.style.display="";
-    saveEl.innerHTML="Roughly <b>"+peso(est)+"</b> saved on a 45L tank by filling before the change.";
-  }else if(f.recommendation==="wait" && f.estimated_change_php<0){
-    const est=Math.round(Math.abs(f.estimated_change_php)*45);
-    saveEl.style.display="";
-    saveEl.innerHTML="Roughly <b>"+peso(est)+"</b> saved on a 45L tank by waiting for the rollback.";
-  }else{saveEl.style.display="none";}
+  if(saveEl){
+    if(f.recommendation==="fill_up" && f.estimated_change_php>0){
+      const est=Math.round(Math.abs(f.estimated_change_php)*45);
+      saveEl.style.display="";
+      saveEl.innerHTML="Roughly <b>"+peso(est)+"</b> saved on a 45L tank by filling before the change.";
+    }else if(f.recommendation==="wait" && f.estimated_change_php<0){
+      const est=Math.round(Math.abs(f.estimated_change_php)*45);
+      saveEl.style.display="";
+      saveEl.innerHTML="Roughly <b>"+peso(est)+"</b> saved on a 45L tank by waiting for the rollback.";
+    }else{saveEl.style.display="none";}
+  }
 
   document.getElementById("signals").innerHTML=(f.signals||[]).map(s=>{
     const a=ARROWS[s.direction]||ARROWS.flat;
@@ -1105,8 +1104,9 @@ fetch("data.json?"+Date.now())
   .then(r=>{if(!r.ok)throw new Error("no data");return r.json();})
   .then(render)
   .catch(()=>{
-    document.getElementById("verdictHead").textContent="Bulletin unavailable";
-    document.getElementById("verdictSub").textContent="We couldn't load this week's reading. Please refresh in a moment.";
+    { const _vh=document.getElementById("verdictHead"); if(_vh) _vh.textContent="Bulletin unavailable"; }
+    { const _vs=document.getElementById("verdictSub"); if(_vs) _vs.textContent="We couldn't load this week's reading. Please refresh in a moment."; }
+    { const _ab=document.getElementById("abWord"); if(_ab) _ab.textContent="—"; }
     document.getElementById("updatedBox").innerHTML="<span>—</span>offline";
   });
 </script>
