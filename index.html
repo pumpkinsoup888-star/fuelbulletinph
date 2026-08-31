@@ -268,6 +268,13 @@
   .summary-line{font-size:18px;line-height:1.55;color:var(--ink);font-weight:500;max-width:62ch}
   .summary-jump{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:var(--coral);text-decoration:none;white-space:nowrap}
   .summary-jump:hover{text-decoration:underline}
+  /* ---- trend chart ---- */
+  .trend-sec{max-width:640px;margin:0 auto;padding:0 20px 10px}
+  .trend-card{background:linear-gradient(160deg,#123B42,#0C2B30);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .trend-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .trend-title{font-weight:700;font-size:16px;color:#fff}
+  .trend-unit{font-size:12px;color:var(--muted2,#7FA8A2)}
+  #trendChart{width:100%;height:auto;display:block}
 
   /* ---- bulletin column ---- */
   .bulletin-sec{padding:8px 0 44px}
@@ -524,6 +531,16 @@
     <section class="summary-sec" id="summarySec">
       <p class="summary-line" id="summaryLine"></p>
       <a class="summary-jump" href="#bulletinSec">Read the full bulletin ↓</a>
+    </section>
+
+    <section class="trend-sec" id="trendSec">
+      <div class="trend-card">
+        <div class="trend-head">
+          <span class="trend-title">Diesel price, last 3 weeks</span>
+          <span class="trend-unit mono" id="trendUnit">₱ per liter</span>
+        </div>
+        <svg id="trendChart" viewBox="0 0 600 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diesel price trend, last three weeks"></svg>
+      </div>
     </section>
 
     <section class="calc-intro" id="calculators">
@@ -820,6 +837,32 @@ function render(d){
   // pick starting fuel
   const start=(d.default_fuel && fuels[d.default_fuel])?d.default_fuel:keys[0];
   selectFuel(start);
+
+  // trend chart (rolling 3-week diesel price)
+  drawTrend(d.history||[]);
+}
+
+function drawTrend(hist){
+  const sec=document.getElementById("trendSec");
+  const svg=document.getElementById("trendChart");
+  if(!svg||!Array.isArray(hist)||hist.length<2){ if(sec) sec.style.display="none"; return; }
+  sec.style.display="";
+  const W=600,H=200,padL=44,padR=30,padT=34,padB=38;
+  const cw=W-padL-padR, ch=H-padT-padB;
+  const vals=hist.map(h=>Number(h.diesel_pump_php));
+  let mn=Math.min(...vals), mx=Math.max(...vals);
+  if(mn===mx){mn-=1;mx+=1;} const pad=(mx-mn)*0.25; mn-=pad; mx+=pad;
+  const X=i=>padL+cw*i/(hist.length-1);
+  const Y=v=>padT+ch*(1-(v-mn)/(mx-mn));
+  const line=hist.map((h,i)=>`${X(i).toFixed(1)},${Y(vals[i]).toFixed(1)}`).join(" ");
+  let dots="",labels="";
+  hist.forEach((h,i)=>{
+    const last=i===hist.length-1;
+    dots+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(vals[i]).toFixed(1)}" r="${last?6:4.5}" fill="${last?'#1D9E75':'#7FA8A2'}"/>`;
+    dots+=`<text x="${X(i).toFixed(1)}" y="${(Y(vals[i])-12).toFixed(1)}" font-family="'IBM Plex Mono',monospace" font-size="13" fill="${last?'#fff':'#A9CBC5'}" text-anchor="middle">${vals[i].toFixed(0)}</text>`;
+    labels+=`<text x="${X(i).toFixed(1)}" y="${H-14}" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#7FA8A2" text-anchor="middle">${h.label||''}</text>`;
+  });
+  svg.innerHTML=`<polyline points="${line}" fill="none" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${labels}`;
 }
 
 function selectFuel(key){

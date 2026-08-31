@@ -76,5 +76,23 @@
     "dubai_crude_usd": 76.0,
     "usd_php": 61.76,
     "doe_note": "Oil company advisories confirmed Monday, effective Tuesday, September 1. Seaoil: diesel -P3.83, gasoline -P0.32, kerosene -P3.84 (Shell -P3.80/-P0.30/-P3.80). DOE official figures pending as of writing."
-  }
+  },
+  "history": [
+    {
+      "label": "Aug 18",
+      "diesel_pump_php": 90.74,
+      "diesel_change_php": 3.84
+    },
+    {
+      "label": "Aug 25",
+      "diesel_pump_php": 93.05,
+      "diesel_change_php": 2.31
+    },
+    {
+      "label": "Sep 1",
+      "diesel_pump_php": 89.22,
+      "diesel_change_php": -3.83
+    }
+  ],
+  "_history_note": "Rolling 3-week window for the top trend chart: last-last week, last week, this week. Every Monday, remove the first entry and append the newest. Keep exactly 3."
 }
