@@ -8,52 +8,38 @@
     "4. Save, re-upload (or edit on GitHub). The site updates automatically.",
     "5. TUESDAY AM: quick check the changes took effect as announced. Correct if needed."
   ],
+
   "_instructions": "Edit once a week. Each fuel type has its own block under 'fuels'. Shared info (dates, bulletin, market) sits at the top level. Keep the format exactly the same, JSON breaks if a comma or quote is missing.",
-  "last_updated": "2026-09-07",
-  "effective_date": "2026-09-08",
+
+  "last_updated": "2026-09-14",
+  "effective_date": "2026-09-15",
+
   "default_fuel": "diesel",
   "_default_fuel_note": "Which fuel shows first when someone opens the site. 'diesel' or 'gasoline'.",
+
   "fuels": {
     "diesel": {
       "label": "Diesel",
       "recommendation": "fill_up",
       "confidence": 90,
-      "estimated_change_php": 5.18,
-      "current_pump_php": 94.4,
+      "estimated_change_php": 4.31,
+      "current_pump_php": 62.00,
       "signals": [
-        {
-          "label": "Big diesel hike announced: +P5.18/L effective Tuesday",
-          "direction": "up"
-        },
-        {
-          "label": "Last week's rollback fully reversed and then some",
-          "direction": "up"
-        },
-        {
-          "label": "Peso weakened further to around P62.45 per dollar",
-          "direction": "up"
-        }
+        { "label": "Diesel hike announced: +P4.31/L effective Tuesday", "direction": "up" },
+        { "label": "Second straight week of increases", "direction": "up" },
+        { "label": "Peso stayed weak against the US dollar", "direction": "up" }
       ]
     },
     "gasoline": {
       "label": "Gasoline",
       "recommendation": "fill_up",
-      "confidence": 88,
-      "estimated_change_php": 4.69,
-      "current_pump_php": 97.24,
+      "confidence": 91,
+      "estimated_change_php": 5.68,
+      "current_pump_php": 62.55,
       "signals": [
-        {
-          "label": "Big gasoline hike announced: +P4.69/L effective Tuesday",
-          "direction": "up"
-        },
-        {
-          "label": "Peso weakened to around P62.45 per dollar",
-          "direction": "up"
-        },
-        {
-          "label": "Global crude firmed on renewed Middle East supply worries",
-          "direction": "up"
-        }
+        { "label": "Big gasoline hike announced: +P5.68/L effective Tuesday", "direction": "up" },
+        { "label": "Second straight week of increases", "direction": "up" },
+        { "label": "Middle East supply fears keeping benchmarks high", "direction": "up" }
       ]
     }
   },
@@ -62,37 +48,21 @@
   "_change_note": "estimated_change_php: expected peso-per-liter change. Positive = going UP, negative = going DOWN.",
   "_signals_note": "Each signal direction is 'up' (points to increase), 'down' (points to decrease), or 'flat'.",
   "_pump_note": "current_pump_php: rough current retail price per liter, pre-fills the trip calculator.",
+
   "bulletin": {
-    "summary": "The break didn't last. One week after a rollback, prices snap back hard: diesel jumps P5.18 and gasoline P4.69 this Tuesday. If your tank is low, fill up today before the increase.",
-    "headline": "The relief is gone, a big hike wipes out last week's rollback",
-    "dateline": "Week of September 8, 2026",
-    "lead": "Last week's rollback barely had time to land. This Tuesday prices jump sharply: the diesel price rises P5.18 a liter and gasoline P4.69, with kerosene up P5.58. That is bigger than last week's cut, so diesel is now higher than it was two weeks ago. If your tank is not full, fill up today, because on a full tank waiting until Tuesday costs you real money.",
-    "what_happened": "Following the Department of Energy's prescribed adjustments, oil companies are raising the diesel price by P5.18, gasoline by P4.69, and kerosene by P5.58 per liter effective 6 a.m. Tuesday, September 8. This is one of the sharper weekly fuel price increases in recent weeks, and it more than erases the relief drivers got last week. Two familiar forces are behind it. Global crude and refined diesel in the Singapore market, the benchmark the Philippines follows, firmed again on renewed Middle East supply worries after the brief easing that gave last week's rollback. And the peso weakened further, sliding to around P62.45 to the dollar from P61.76 a week ago. Because every liter of fuel is imported and paid for in dollars, that weaker peso alone adds pressure to the gasoline and diesel price here before world prices even move. The peso's steady slide over recent weeks is quietly becoming as big a factor at the pump as crude oil itself.",
-    "why_it_matters": "This is a week where filling up today genuinely pays. A P5.18 diesel increase on a full 45-liter tank is about P233 extra if you wait until Tuesday, real money for a jeepney, delivery, or school-service driver. Topping up today instead keeps that in your pocket. It also shows how quickly relief can vanish in this market: last week's P3.83 diesel rollback is not just gone, it is overtaken, so a diesel driver is paying more now than before that cut ever happened. Qualified jeepney and UV Express drivers still get the government's P12-per-liter diesel discount, capped at 150 liters a week, which cushions this hike for those who can use it at participating stations, and it matters more with every increase like this one.",
-    "watch_next": "Whether this is a one-week spike or the start of another climb. The increase rests on renewed Middle East risk and a steadily weakening peso, and neither looks settled. If the peso keeps sliding or supply worries deepen, next Tuesday could bring yet another increase. Watch the peso most of all, at these levels the currency is doing as much to your pump price as the oil market is."
+    "summary": "Both fuels up again this week: gasoline +P5.68 and diesel +P4.31 per liter effective Tuesday, the second straight week of hikes. If your tank is low, fill up before Tuesday.",
+    "headline": "Second straight hike: top up before Tuesday",
+    "dateline": "Week of September 15, 2026",
+    "lead": "No relief this week. Gasoline goes up P5.68 and diesel P4.31 per liter at Tuesday's adjustment, the second increase in a row. If your tank is low, fill up Monday night. Every day you wait this week means buying at the higher price.",
+    "what_happened": "The Department of Energy announced increases of P5.68 per liter for gasoline, P4.31 for diesel, and P4.62 for kerosene, taking effect Tuesday, September 15. It follows last week's jump, when diesel rose P5.18 and gasoline P4.69. The pressure is coming from two directions at once: Middle East supply worries have kept regional refined-fuel benchmarks elevated, and a weak peso, hovering near P62.72 to the dollar, makes every imported liter cost more in pesos. Because the country buys almost all its fuel from abroad in dollars, a soft peso quietly adds to the pump price even when world crude holds steady.",
+    "why_it_matters": "Two hikes back to back is real money for anyone who drives for a living. Between last week and this one, diesel is up nearly P10 per liter and gasoline more than P10. For a school service or delivery route, that is a visibly heavier fuel bill two weeks running, not a rounding error. When increases stack like this, the timing math is simple: top up before the Tuesday change, because the higher price is already locked in.",
+    "watch_next": "Whether the peso can claw back any ground and whether Middle East supply tension eases. As long as the peso stays near P62 to P63 and regional benchmarks stay firm, rollbacks are unlikely. A stronger peso or calmer supply news would be the first sign the run of increases could slow."
   },
   "_bulletin_note": "The weekly written column, shared across both fuels. Keep each part plain and honest. Leave any field empty ('') to hide it.",
+
   "market": {
-    "dubai_crude_usd": 79.0,
-    "usd_php": 62.45,
-    "doe_note": "DOE-prescribed adjustment confirmed Monday, effective Tuesday, September 8. Diesel +P5.18, gasoline +P4.69, kerosene +P5.58."
-  },
-  "history": [
-    {
-      "label": "Aug 25",
-      "diesel_pump_php": 93.05,
-      "diesel_change_php": 2.31
-    },
-    {
-      "label": "Sep 1",
-      "diesel_pump_php": 89.22,
-      "diesel_change_php": -3.83
-    },
-    {
-      "label": "Sep 8",
-      "diesel_pump_php": 94.4,
-      "diesel_change_php": 5.18
-    }
-  ],
-  "_history_note": "Rolling 3-week window for the top trend chart: last-last week, last week, this week. Every Monday, remove the first entry and append the newest. Keep exactly 3."
+    "dubai_crude_usd": null,
+    "usd_php": 62.7190,
+    "doe_note": "DOE advisory announced Monday, September 14, effective Tuesday, September 15."
+  }
 }
